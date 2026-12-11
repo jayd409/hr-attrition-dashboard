@@ -66,7 +66,10 @@ def chart_salary_by_level(df):
     fig, ax = plt.subplots(figsize=(10, 5))
     levels = sorted(df['level'].unique())
     data_by_level = [df[df['level'] == l]['salary'].values for l in levels]
-    bp = ax.boxplot(data_by_level, labels=levels, patch_artist=True)
+    _lbls = levels
+    bp = ax.boxplot(data_by_level, patch_artist=True)
+    ax.set_xticks(range(1, len(_lbls) + 1))
+    ax.set_xticklabels(_lbls)
     for patch in bp['boxes']:
         patch.set_facecolor('lightblue')
     ax.set_ylabel('Salary ($)')
