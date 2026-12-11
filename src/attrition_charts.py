@@ -77,7 +77,7 @@ def chart_salary_by_level(df):
     ax.grid(True, alpha=0.3, axis='y')
     return fig
 
-def build_dashboard(df, y_true, y_pred, feature_imp):
+def build_dashboard(df, y_true, y_pred, feature_imp, test_auc=None, recall=None):
     charts = [
         ('Attrition Rate by Department', chart_attrition_by_dept(df)),
         ('Feature Importance', chart_feature_importance(feature_imp)),
@@ -88,15 +88,14 @@ def build_dashboard(df, y_true, y_pred, feature_imp):
     ]
 
     attrition_rate = df['attrited'].mean()
-    y_binary = (y_pred >= 0.5).astype(int)
-    model_acc = np.mean(y_true == y_binary)
-    top_driver = feature_imp.index[0]
+    top_driver = feature_imp.index[0].replace('_', ' ').capitalize()
 
     kpis = [
         ('Attrition Rate', f"{attrition_rate*100:.1f}%"),
-        ('Model Accuracy', f"{model_acc*100:.1f}%"),
+        ('Test AUC', f"{test_auc:.3f}"),
+        ('Leavers Flagged (test recall)', f"{recall:.0%}"),
         ('Top Driver', top_driver),
-        ('Total Employees', len(df)),
+        ('Employees', f"{len(df):,}"),
     ]
 
     save_html(charts, 'HR Attrition Dashboard', kpis,

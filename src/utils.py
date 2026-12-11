@@ -23,7 +23,7 @@ def save_html(charts, title, kpis=None, path='outputs/dashboard.html'):
     cards = ''.join(
         f'<div class="card"><p>{n}</p><img src="data:image/png;base64,{to_b64(f)}"/></div>'
         for n,f in charts)
-    html = f"""<!DOCTYPE html><html><head><title>{title}</title>
+    html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>{title}</title>
 <style>
 body{{font-family:Arial,sans-serif;background:#f4f6f9;padding:24px;color:#222}}
 h1{{color:#1e3a5f;border-left:4px solid #3b82f6;padding-left:10px}}
@@ -35,7 +35,7 @@ h1{{color:#1e3a5f;border-left:4px solid #3b82f6;padding-left:10px}}
 .card p{{font-weight:600;color:#1e3a5f;margin:0 0 8px}} .card img{{width:100%}}
 footer{{margin-top:24px;color:#aaa;font-size:.8rem}}
 </style></head><body><h1>{title}</h1>{kpi_html}<div class="grid">{cards}</div>
-<footer>Jay Desai | jayd409@gmail.com</footer></body></html>"""
+<footer>Jay Desai | desai.p.jay@gmail.com</footer></body></html>"""
     with open(path, 'w') as f:
         f.write(html)
     print(f"  Saved → {path}")
